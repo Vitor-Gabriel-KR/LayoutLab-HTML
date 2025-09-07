@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWatch Pro X5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-image img:hover {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+        }
+        
+        .product-badge {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .product-title {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .product-description {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .product-features {
+            margin-bottom: 25px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .feature i {
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .product-price {
+            margin-bottom: 25px;
+        }
+        
+        .price-old {
+            color: #95a5a6;
+            text-decoration: line-through;
+            font-size: 1.2rem;
+        }
+        
+        .price-new {
+            font-size: 2rem;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .price-installments {
+            color: #27ae60;
+            font-size: 0.9rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .buy-button {
+            flex: 1;
+            min-width: 150px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Aplicando box-sizing */
+            box-sizing: border-box;
+        }
+        
+        /* Efeitos no botão para demonstrar o box-sizing */
+        .buy-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            /* Box-sizing mantém as dimensões consistentes */
+            padding: 16px 26px;
+            border: 2px solid #1c6ea4;
+        }
+        
+        .buy-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.4);
+        }
+        
+        .wishlist-button {
+            width: 60px;
+            background-color: #f8f9fa;
+            color: #7f8c8d;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Aplicando box-sizing */
+            box-sizing: border-box;
+        }
+        
+        .wishlist-button:hover {
+            color: #e74c3c;
+            border-color: #e74c3c;
+            background-color: #fff;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #f0f0f0;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .meta-item i {
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-container {
+                flex-direction: column;
+            }
+            
+            .product-image, .product-info {
+                width: 100%;
+            }
+            
+            .product-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="product-container">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80" alt="SmartWatch Pro X5">
+        </div>
+        
+        <div class="product-info">
+            <span class="product-badge">LANÇAMENTO</span>
+            
+            <h1 class="product-title">SmartWatch Pro X5</h1>
+            
+            <p class="product-description">
+                O SmartWatch Pro X5 é o relógio inteligente mais avançado do mercado. Com design elegante, 
+                monitoramento de saúde preciso e bateria que dura até 7 dias, ele é o companheiro perfeito 
+                para seu estilo de vida ativo.
+            </p>
+            
+            <div class="product-features">
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <span>Monitor de frequência cardíaca</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-running"></i>
+                    <span>Rastreador de atividades físicas</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bell"></i>
+                    <span>Notificações inteligentes</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-tint"></i>
+                    <span>Resistente à água (50m)</span>
+                </div>
+            </div>
+            
+            <div class="product-price">
+                <div class="price-old">R$ 899,90</div>
+                <div class="price-new">R$ 699,90</div>
+                <div class="price-installments">ou 12x de R$ 58,32 sem juros</div>
+            </div>
+            
+            <div class="product-actions">
+                <button class="buy-button">
+                    <i class="fas fa-shopping-cart"></i> Comprar Agora
+                </button>
+                <button class="wishlist-button">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+            
+            <div class="product-meta">
+                <div class="meta-item">
+                    <i class="fas fa-truck"></i> Frete grátis
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-shield-alt"></i> Garantia de 12 meses
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-undo"></i> Devolução em 30 dias
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.buy-button').addEventListener('click', function() {
+            alert('Produto adicionado ao carrinho!');
+        });
+        
+        document.querySelector('.wishlist-button').addEventListener('click', function() {
+            this.classList.toggle('active');
+            if (this.classList.contains('active')) {
+                this.innerHTML = '<i class="fas fa-heart" style="color:#e74c3c"></i>';
+                alert('Produto adicionado à lista de desejos!');
+            } else {
+                this.innerHTML = '<i class="fas fa-heart"></i>';
+                alert('Produto removido da lista de desejos!');
+            }
+        });
+    </script>
+</body>
+</html>

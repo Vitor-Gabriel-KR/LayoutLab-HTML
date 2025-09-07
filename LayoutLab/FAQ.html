@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perguntas Frequentes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .faq-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        details {
+            transition: all 0.3s ease;
+        }
+        
+        details[open] {
+            background-color: #f8f9fa;
+        }
+        
+        summary {
+            padding: 15px 20px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2c3e50;
+            position: relative;
+            list-style: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        summary:hover {
+            background-color: #e8f4fc;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        summary::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        details[open] summary::after {
+            content: '-';
+            transform: translateY(-50%) rotate(0deg);
+        }
+        
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        details[open] .faq-content {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            summary {
+                padding: 12px 15px;
+            }
+            
+            details[open] .faq-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Perguntas Frequentes</h1>
+        <p class="faq-intro">Encontre respostas para as dúvidas mais comuns sobre nossos serviços.</p>
+        
+        <div class="faq-list">
+            <div class="faq-item">
+                <details>
+                    <summary>Como posso entrar em contato com o suporte?</summary>
+                    <div class="faq-content">
+                        <p>Você pode entrar em contato com nossa equipe de suporte através do email suporte@empresa.com, pelo telefone (11) 3456-7890 ou através do formulário de contato em nosso site. Nosso horário de atendimento é de segunda a sexta, das 8h às 18h.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>Quais são as formas de pagamento aceitas?</summary>
+                    <div class="faq-content">
+                        <p>Aceitamos cartões de crédito (Visa, Mastercard, American Express), PayPal, transferência bancária e PIX. Para contratos empresariais, também oferecemos a opção de boleto bancário com vencimento em 30 dias.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>Qual é o prazo de entrega dos projetos?</summary>
+                    <div class="faq-content">
+                        <p>O prazo de entrega varia de acordo com a complexidade do projeto. Projetos simples podem ser entregues em até 15 dias úteis, enquanto projetos mais complexos podem levar de 30 a 60 dias. Após a análise inicial, fornecemos um cronograma detalhado com datas específicas.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>É possível solicitar alterações após o projeto iniciado?</summary>
+                    <div class="faq-content">
+                        <p>Sim, é possível solicitar alterações. Pequenas modificações são geralmente incluídas sem custo adicional. Alterações mais significativas podem impactar no prazo de entrega e orçamento, que será previamente comunicado e aprovado por você antes da implementação.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>Como funciona o processo de revisão?</summary>
+                    <div class="faq-content">
+                        <p>Nosso processo inclui 3 etapas de revisão: 1) Revisão inicial após a primeira versão; 2) Revisão técnica para garantir qualidade de código; 3) Revisão final antes da entrega. Em cada etapa, você receberá uma versão para avaliação e feedback.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>Vocês oferecem suporte pós-entrega?</summary>
+                    <div class="faq-content">
+                        <p>Sim, oferecemos 30 dias de suporte gratuito após a entrega do projeto para ajustes necessários. Após esse período, oferecemos planos de manutenção mensal ou anual, conforme sua necessidade. Também disponibilizamos documentação completa para facilitar o gerenciamento do projeto.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Não encontrou o que procurava? <a href="contato.html">Entre em contato conosco</a>.</p>
+        </div>
+    </div>
+</body>
+</html>

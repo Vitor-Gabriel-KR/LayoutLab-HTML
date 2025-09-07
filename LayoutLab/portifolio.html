@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitor Gabriel - Desenvolvedor FullStack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+        
+        section h3 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        section h3::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        /* Grid Layout for Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .portfolio-content {
+            padding: 20px;
+        }
+        
+        .portfolio-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .portfolio-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Experience Section */
+        .experience {
+            background-color: var(--light);
+        }
+        
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-date {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .skill-category h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="perfil.jpeg" alt="Vitor Gabriel" class="profile-img">
+            <h1>VITOR GABRIEL</h1>
+            <h2>Desenvolvedor FullStack</h2>
+            <p class="tagline">Desenvolvedor FullStack com experiência em desenvolvimento web, arquitetura de microserviços e sistemas de monitoramento para o setor de energia renovável.</p>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+    
+    <section id="sobre">
+        <div class="container">
+            <h3>Sobre Mim</h3>
+            <div class="about-content">
+                <p>Sou um Desenvolvedor FullStack com experiência em desenvolvimento de sistemas de monitoramento para grandes players do setor de energia renovável, incluindo usinas solares e hidrelétricas. Meu trabalho envolve desde o planejamento e arquitetura de software até a implementação de soluções completas, garantindo que as necessidades dos clientes sejam atendidas de forma escalável e eficiente.</p>
+                
+                <p>Tenho experiência na construção de microserviços, integração de sistemas e manutenção de plataformas críticas, assegurando monitoramento preciso, confiabilidade e performance. Entre meus clientes, destaco Platão Energia, líder no setor de energia renovável, além de outras empresas de relevância no mercado.</p>
+                
+                <p>Atualmente, continuo contribuindo para o desenvolvimento de soluções que conectam dados e operações de diferentes tipos de usinas, oferecendo tecnologia de ponta para o setor de energia limpa e sustentável.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h3>Meu Portfólio</h3>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="CertClient" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h4 class="portfolio-title">CertClient</h4>
+                        <p class="portfolio-desc">Sistema de conversão de certificados digitais entre os formatos .PFX e .CRT + .KEY.</p>
+                        <div class="tech-list">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Electron</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="ClinicaMVP" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h4 class="portfolio-title">ClinicaMVP</h4>
+                        <p class="portfolio-desc">Sistema de gerenciamento de clínica com cadastro de médicos, pacientes, agendas e consultas.</p>
+                        <div class="tech-list">
+                            <span class="tech-tag">Java Spring Boot</span>
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Vuetify</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="SDSync" class="portfolio-img">
+                    <div class="portfolio-content">
+                        <h4 class="portfolio-title">SDSync</h4>
+                        <p class="portfolio-desc">Sistema SCADA web em modelo SaaS para monitoramento de usinas em tempo real.</p>
+                        <div class="tech-list">
+                            <span class="tech-tag">Microserviços</span>
+                            <span class="tech-tag">CI/CD</span>
+                            <span class="tech-tag">Cloud</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="experience">
+        <div class="container">
+            <h3>Experiência Profissional</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4 class="timeline-title">Desenvolvedor FullStack PJ</h4>
+                    <p class="timeline-date">Maio 2024 - Presente</p>
+                    <p>Atuo como desenvolvedor FullStack com foco em sistemas de monitoramento para o setor de energia renovável. Desenvolvimento de soluções completas para usinas solares e hidrelétricas, utilizando arquitetura de microserviços e tecnologias modernas.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h4 class="timeline-title">Mextech Tecnologia Industrial</h4>
+                    <p class="timeline-date">Maio 2024 - Presente</p>
+                    <p>Desenvolvimento, aprimoramento e expansão de sistemas SCADA para gerenciamento de usinas fotovoltaicas em todo o Brasil. Criação de softwares utilizados por grandes players do setor que operam com SCADA.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h4 class="timeline-title">Freelancer</h4>
+                    <p class="timeline-date">Maio 2024 - Presente</p>
+                    <p>Desenvolvimento de sistemas web completos, incluindo projetos como CertClient e ClinicaMVP, utilizando tecnologias como Java Spring Boot, Vue.js, Node.js e Electron.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="habilidades">
+        <div class="container">
+            <h3>Habilidades Técnicas</h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Frontend</h4>
+                    <p>Angular, Vue.js, React, Ionic, HTML, CSS, Tailwind CSS, Bootstrap, SCSS, Canvas, Figma, Vue Router, Axios, Vuetify, BootstrapVue</p>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Backend</h4>
+                    <p>Java, Python, JavaScript, TypeScript, Dart, Spring Boot, Django, Spring Web, Spring Data JPA, REST API, Node-RED, TBEL</p>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Banco de Dados</h4>
+                    <p>PostgreSQL, MySQL, SQLite</p>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>DevOps & Outras</h4>
+                    <p>Docker, CI/CD, ElipseE3, JUnit, Postman, Microserviços, Arquitetura de Software, QA, UX/UI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contato">
+        <div class="container">
+            <h3>Contato</h3>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h4>GitHub</h4>
+                    <p>/Vitor-Gabriel-KR</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4>Email</h4>
+                    <p>kroshareshenlye@gmail.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h4>LinkedIn</h4>
+                    <p>/vitor-gabriel-49a500269/</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h4>Telefone</h4>
+                    <p>(44) 98811-0181</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vitor Gabriel - Desenvolvedor FullStack</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Equipe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .team-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        /* Layout Flexbox para a equipe */
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .member-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .member-name {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .member-role {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .member-bio {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        
+        .member-skills {
+            margin-bottom: 20px;
+        }
+        
+        .skills-title {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill {
+            background: #f1f8ff;
+            color: #3498db;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px 0;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Estilos para diferentes cargos */
+        .leadership .member-image {
+            border-bottom: 4px solid #e74c3c;
+        }
+        
+        .development .member-image {
+            border-bottom: 4px solid #3498db;
+        }
+        
+        .design .member-image {
+            border-bottom: 4px solid #2ecc71;
+        }
+        
+        .management .member-image {
+            border-bottom: 4px solid #f39c12;
+        }
+        
+        .stats-section {
+            background: white;
+            padding: 50px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin: 50px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: center;
+        }
+        
+        .stat {
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .team-container {
+                gap: 20px;
+            }
+            
+            .team-member {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-users"></i> Nossa Equipe</h1>
+            <p>Conheça os profissionais talentosos que tornam tudo possível</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="team-section">
+            <h2 class="section-title">Liderança</h2>
+            <div class="team-container">
+                <div class="team-member leadership">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Carlos Silva">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Carlos Silva</h3>
+                        <p class="member-role">CEO & Fundador</p>
+                        <p class="member-bio">Com mais de 15 anos de experiência no setor de tecnologia, Carlos lidera nossa visão estratégica e crescimento. Apaixonado por inovação e desenvolvimento de talentos.</p>
+                        <div class="member-skills">
+                            <p class="skills-title">Especialidades:</p>
+                            <div class="skills-list">
+                                <span class="skill">Liderança</span>
+                                <span class="skill">Estratégia</span>
+                                <span class="skill">Inovação</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member leadership">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Ana Costa">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Ana Costa</h3>
+                        <p class="member-role">Diretora de Tecnologia</p>
+                        <p class="member-bio">Especialista em arquitetura de software e transformação digital, Ana garante que nossa tecnologia esteja sempre na vanguarda das inovações do setor.</p>
+                        <div class="member-skills">
+                            <p class="skills-title">Especialidades:</p>
+                            <div class="skills-list">
+                                <span class="skill">Arquitetura</span>
+                                <span class="skill">Cloud</span>
+                                <span class="skill">DevOps</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="team-section">
+            <h2 class="section-title">Desenvolvimento</h2>
+            <div class="team-container">
+                <div class="team-member development">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Pedro Almeida">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Pedro Almeida</h3>
+                        <p class="member-role">Desenvolvedor FullStack</p>
+                        <p class="member-bio">Especialista em JavaScript e frameworks modernos, Pedro cria experiências web incríveis e funcionais que encantam nossos clientes.</p>
+                        <div class="member-skills">
+                            <p class="skills-title">Tecnologias:</p>
+                            <div class="skills-list">
+                                <span class="skill">JavaScript</span>
+                                <span class="skill">React</span>
+                                <span class="skill">Node.js</span>
+                                <span class="skill">TypeScript</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dev"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member development">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Mariana Santos">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Mariana Santos</h3>
+                        <p class="member-role">Desenvolvedora Backend</p>
+                        <p class="member-bio">Especialista em Java e arquitetura de microserviços, Mariana desenvolve sistemas robustos e escaláveis que suportam nossas operações.</p>
+                        <div class="member-skills">
+                            <p class="skills-title">Tecnologias:</p>
+                            <div class="skills-list">
+                                <span class="skill">Java</span>
+                                <span class="skill">Spring Boot</span>
+                                <span class="skill">Kubernetes</span>
+                                <span class="skill">PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-member development">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f8e1c1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Ricardo Oliveira">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Ricardo Oliveira</h3>
+                        <p class="member-role">Engenheiro de DevOps</p>
+                        <p class="member-bio">Responsável por nossa infraestrutura de CI/CD e cloud, Ricardo garante que nossos sistemas estejam sempre disponíveis e performáticos.</p>
+                        <div class="member-skills">
+                            <p class="skills-title">Tecnologias:</p>
+                            <div class="skills-list">
+                                <span class="skill">Docker</span>
+                                <span class="skill">AWS</span>
+                                <span class="skill">Kubernetes</span>
+                                <span class="skill">Terraform</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-server"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="team-section">
+            <h2 class="section-title">Design & UX</h2>
+            <div class="team-container">
+                <div class="team-member design">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Juliana Lima">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Juliana Lima</h3>
+                        <p class="member-role">UI/UX Designer</p>
+                        <p class="member-bio">Criativa e centrada no usuário, Juliana transforma requisitos complexos em interfaces intuitivas e visualmente impressionantes.</p>
+                        <div class="member-skills">
+                            <p class="skills-title">Especialidades:</p>
+                            <div class="skills-list">
+                                <span class="skill">UI Design</span>
+                                <span class="skill">UX Research</span>
+                                <span class="skill">Figma</span>
+                                <span class="skill">Prototipagem</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-section">
+            <div class="stats-container">
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Profissionais</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Projetos Entregues</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Anos de Experiência</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Clientes Satisfeitos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="container">
+            <p>© 2024 Nossa Empresa. Todos os direitos reservados.</p>
+            <p>Desenvolvido com ❤️ por nossa equipe talentosa</p>
+        </div>
+    </div>
+</body>
+</html>

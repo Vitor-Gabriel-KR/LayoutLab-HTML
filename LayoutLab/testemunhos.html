@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depoimentos de Clientes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 5rem;
+            color: #f1f1f1;
+            font-family: Arial, sans-serif;
+        }
+        
+        blockquote {
+            margin: 0;
+            padding: 0;
+            border: none;
+            quotes: none;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #555;
+            /* Aplicando font-style */
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid #e8f4fc;
+        }
+        
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .author-name {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .author-position {
+            color: #3498db;
+            font-size: 0.9rem;
+        }
+        
+        .rating {
+            margin-top: 5px;
+            color: #f39c12;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Cores alternadas para os cards */
+        .testimonial-card:nth-child(3n+1) {
+            border-top: 4px solid #3498db;
+        }
+        
+        .testimonial-card:nth-child(3n+2) {
+            border-top: 4px solid #e74c3c;
+        }
+        
+        .testimonial-card:nth-child(3n+3) {
+            border-top: 4px solid #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>O que nossos clientes dizem</h1>
+            <p>Confira os depoimentos de quem já experimentou nossos serviços e soluções</p>
+        </div>
+        
+        <div class="testimonials">
+            <div class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-text">
+                        O trabalho desenvolvido pela equipe superou todas as nossas expectativas. 
+                        O sistema implementado trouxe eficiência e reduziu nossos custos operacionais 
+                        em 40%. Recomendo fortemente seus serviços!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Carlos Silva" class="author-image">
+                        <div class="author-info">
+                            <span class="author-name">Carlos Silva</span>
+                            <span class="author-position">Diretor de Tecnologia - Empresa ABC</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </blockquote>
+            </div>
+            
+            <div class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-text">
+                        Fiquei impressionada com a qualidade do atendimento e profissionalismo. 
+                        O projeto foi entregue antes do prazo e com excelente documentação. 
+                        Sem dúvida contratarei novamente para nossos próximos desenvolvimentos.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Ana Santos" class="author-image">
+                        <div class="author-info">
+                            <span class="author-name">Ana Santos</span>
+                            <span class="author-position">CEO - Startup Inovação</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </blockquote>
+            </div>
+            
+            <div class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-text">
+                        A solução desenvolvida transformou completamente nossa operação. 
+                        O monitoramento em tempo real das usinas nos permite tomar decisões 
+                        mais rápidas e precisas. Parabéns pela excelência técnica!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Roberto Costa" class="author-image">
+                        <div class="author-info">
+                            <span class="author-name">Roberto Costa</span>
+                            <span class="author-position">Gerente de Operações - Energia Verde</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </blockquote>
+            </div>
+            
+            <div class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-text">
+                        A migração para o novo sistema foi tranquila e bem planejada. 
+                        A equipe foi extremamente prestativa durante todo o processo 
+                        e continuam nos dando suporte sempre que necessário.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Juliana Lima" class="author-image">
+                        <div class="author-info">
+                            <span class="author-name">Juliana Lima</span>
+                            <span class="author-position">CTO - TechSolutions</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </blockquote>
+            </div>
+            
+            <div class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-text">
+                        O sistema de monitoramento SCADA implementado trouxe visibilidade 
+                        completa para nossas operações. Agora temos controle total sobre 
+                        nossas usinas e podemos prever manutenções preventivas.
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Miguel Oliveira" class="author-image">
+                        <div class="author-info">
+                            <span class="author-name">Miguel Oliveira</span>
+                            <span class="author-position">Diretor - Platão Energia</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </blockquote>
+            </div>
+            
+            <div class="testimonial-card">
+                <blockquote>
+                    <p class="testimonial-text">
+                        A arquitetura de microserviços proposta resolveu nossos problemas 
+                        de escalabilidade. Agora conseguimos atender picos de demanda sem 
+                        preocupações. Excelente trabalho técnico!
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Paulo Rodrigues" class="author-image">
+                        <div class="author-info">
+                            <span class="author-name">Paulo Rodrigues</span>
+                            <span class="author-position">Arquiteto de Software - DataCore</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </blockquote>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Nossa Empresa. Todos os direitos reservados.</p>
+        </div>
+    </div>
+</body>
+</html>

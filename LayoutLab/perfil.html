@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitor Gabriel - Desenvolvedor FullStack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-header {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .profile-content {
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .profile-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .profile-info {
+            flex: 2;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #6a11cb;
+            margin: 25px 0 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .experience-item {
+            margin-bottom: 15px;
+        }
+        
+        .experience-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .experience-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .experience-desc {
+            margin-top: 5px;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-content {
+                flex-direction: column;
+            }
+            
+            .profile-image, .profile-info {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-header">
+            <h1>VITOR GABRIEL</h1>
+            <p>Desenvolvedor FullStack</p>
+        </div>
+        
+        <div class="profile-content">
+            <div class="profile-image">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Foto de perfil de Vitor Gabriel" class="profile-img">
+                
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/vitor-gabriel-49a500269/" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Vitor-Gabriel-KR" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="mailto:kroshareshenlye@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/5544988110181" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="profile-info">
+                <h2>Sobre Mim</h2>
+                <p>Desenvolvedor FullStack com 1 ano de experiência, focado em Desenvolvimento Web, Programação Orientada a Objetos e arquitetura de microserviços. Atuo com desenvolvimento de sistemas de monitoramento para grandes players do setor de energia renovável, incluindo usinas solares e hidrelétricas.</p>
+                
+                <p>Tenho experiência na construção de microserviços, integração de sistemas e manutenção de plataformas críticas. Atualmente contribuo para o desenvolvimento de soluções que conectam dados e operações de diferentes tipos de usinas, oferecendo tecnologia de ponta para o setor de energia limpa e sustentável.</p>
+                
+                <h3>Habilidades</h3>
+                <div class="skills">
+                    <span class="skill">Java</span>
+                    <span class="skill">Spring Boot</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">Vue.js</span>
+                    <span class="skill">React</span>
+                    <span class="skill">Node.js</span>
+                    <span class="skill">Python</span>
+                    <span class="skill">PostgreSQL</span>
+                    <span class="skill">Docker</span>
+                    <span class="skill">Microserviços</span>
+                    <span class="skill">CI/CD</span>
+                </div>
+                
+                <h3>Experiência</h3>
+                <div class="experience-item">
+                    <p class="experience-title">Desenvolvedor FullStack PJ</p>
+                    <p class="experience-date">Maio 2024 - Presente</p>
+                    <p class="experience-desc">Atuo com desenvolvimento de sistemas de monitoramento para o setor de energia renovável, incluindo usinas solares e hidrelétricas.</p>
+                </div>
+                
+                <div class="experience-item">
+                    <p class="experience-title">Mextech Tecnologia Industrial</p>
+                    <p class="experience-date">Maio 2024 - Presente</p>
+                    <p class="experience-desc">Desenvolvimento, aprimoramento e expansão de sistemas SCADA para gerenciamento de usinas fotovoltaicas.</p>
+                </div>
+                
+                <div class="experience-item">
+                    <p class="experience-title">Freelancer</p>
+                    <p class="experience-date">Maio 2024 - Presente</p>
+                    <p class="experience-desc">Desenvolvimento de sistemas web completos como CertClient e ClinicaMVP.</p>
+                </div>
+                
+                <h3>Formação</h3>
+                <p><strong>Engenharia de Software</strong> - Unicv (Jan 2022 - Presente)</p>
+                <p><strong>Ciência da Computação</strong> - Anhanguera (Jan 2020 - Dez 2021)</p>
+                
+                <h3>Idiomas</h3>
+                <p><strong>Português</strong> - Nativo</p>
+                <p><strong>Inglês</strong> - Avançado</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileImg = document.querySelector('.profile-img');
+            const personalImage = 'perfil.jpeg';
+            
+            const img = new Image();
+            img.onload = function() {
+                profileImg.src = personalImage;
+            };
+            img.onerror = function() {
+                console.log('Imagem pessoal não encontrada, usando imagem padrão.');
+            };
+            img.src = personalImage;
+        });
+    </script>
+</body>
+</html>

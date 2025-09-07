@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa do Site</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .sitemap {
+            margin: 30px 0;
+        }
+        
+        .sitemap ul {
+            list-style-type: none;
+        }
+        
+        .sitemap > ul > li {
+            margin-bottom: 20px;
+        }
+        
+        .sitemap li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        /* Aplicando text-indent para criar a estrutura hierárquica */
+        .sitemap ul ul {
+            text-indent: 30px;
+            margin-top: 8px;
+        }
+        
+        .sitemap ul ul ul {
+            text-indent: 60px;
+        }
+        
+        .sitemap ul ul ul ul {
+            text-indent: 90px;
+        }
+        
+        .sitemap a {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 0 6px 6px 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .sitemap a:hover {
+            background-color: #e8f4fc;
+            color: #2980b9;
+            transform: translateX(5px);
+        }
+        
+        .sitemap a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Cores diferentes para diferentes níveis */
+        .sitemap > ul > li > a {
+            border-left-color: #2c3e50;
+            background-color: #e8f4fc;
+            font-weight: 600;
+        }
+        
+        .sitemap > ul > li > ul > li > a {
+            border-left-color: #3498db;
+        }
+        
+        .sitemap > ul > li > ul > li > ul > li > a {
+            border-left-color: #2ecc71;
+        }
+        
+        .sitemap > ul > li > ul > li > ul > li > ul > li > a {
+            border-left-color: #e74c3c;
+        }
+        
+        /* Indicadores visuais para itens com subitens */
+        .has-children > a::after {
+            content: "\f107";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .category-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .sitemap ul ul {
+                text-indent: 20px;
+            }
+            
+            .sitemap ul ul ul {
+                text-indent: 40px;
+            }
+            
+            .sitemap ul ul ul ul {
+                text-indent: 60px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-sitemap"></i> Mapa do Site</h1>
+            <p>Explore a estrutura completa do nosso website</p>
+        </div>
+        
+        <div class="sitemap">
+            <h2 class="category-title">Páginas Principais</h2>
+            <ul>
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-home"></i> Home</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-newspaper"></i> Destaques</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> Destaques do Produto</a></li>
+                        <li><a href="#"><i class="fas fa-play-circle"></i> Vídeo Introdução</a></li>
+                    </ul>
+                </li>
+                
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-info-circle"></i> Sobre Nós</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-history"></i> Nossa História</a></li>
+                        <li><a href="#"><i class="fas fa-users"></i> Nossa Equipe</a></li>
+                        <li><a href="#"><i class="fas fa-trophy"></i> Conquistas</a></li>
+                        <li><a href="#"><i class="fas fa-building"></i> Estrutura</a></li>
+                    </ul>
+                </li>
+                
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-briefcase"></i> Serviços</a>
+                    <ul>
+                        <li class="has-children">
+                            <a href="#"><i class="fas fa-laptop-code"></i> Desenvolvimento</a>
+                            <ul>
+                                <li><a href="#"><i class="fas fa-globe"></i> Sites Institucionais</a></li>
+                                <li><a href="#"><i class="fas fa-shopping-cart"></i> E-commerce</a></li>
+                                <li><a href="#"><i class="fas fa-mobile-alt"></i> Aplicativos Móveis</a></li>
+                                <li><a href="#"><i class="fas fa-server"></i> Sistemas Web</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-children">
+                            <a href="#"><i class="fas fa-chart-line"></i> Consultoria</a>
+                            <ul>
+                                <li><a href="#"><i class="fas fa-project-diagram"></i> Arquitetura de Software</a></li>
+                                <li><a href="#"><i class="fas fa-cloud"></i> Transformação Digital</a></li>
+                                <li><a href="#"><i class="fas fa-database"></i> Análise de Dados</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h2 class="category-title">Produtos</h2>
+            <ul>
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-box-open"></i> Todos os Produtos</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-filter"></i> Por Categoria</a></li>
+                        <li><a href="#"><i class="fas fa-tags"></i> Ofertas</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> Mais Populares</a></li>
+                    </ul>
+                </li>
+                
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-plug"></i> Soluções SCADA</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-solar-panel"></i> Para Energia Solar</a></li>
+                        <li><a href="#"><i class="fas fa-water"></i> Para Hidrelétricas</a></li>
+                        <li><a href="#"><i class="fas fa-industry"></i> Para Monitoramento Industrial</a></li>
+                    </ul>
+                </li>
+                
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-cubes"></i> Microserviços</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-code"></i> API Gateway</a></li>
+                        <li><a href="#"><i class="fas fa-database"></i> Serviços de Dados</a></li>
+                        <li><a href="#"><i class="fas fa-bell"></i> Serviços de Notificação</a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h2 class="category-title">Suporte</h2>
+            <ul>
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-question-circle"></i> Ajuda</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-book"></i> Documentação</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> Tutoriais</a></li>
+                        <li><a href="#"><i class="fas fa-download"></i> Downloads</a></li>
+                    </ul>
+                </li>
+                
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-headset"></i> Suporte Técnico</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-ticket-alt"></i> Abrir Chamado</a></li>
+                        <li><a href="#"><i class="fas fa-list"></i> Meus Chamados</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> Contato Direto</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="#"><i class="fas fa-file-alt"></i> FAQs</a></li>
+                <li><a href="#"><i class="fas fa-comments"></i> Fórum</a></li>
+            </ul>
+            
+            <h2 class="category-title">Área do Cliente</h2>
+            <ul>
+                <li><a href="#"><i class="fas fa-user-circle"></i> Login</a></li>
+                <li><a href="#"><i class="fas fa-user-plus"></i> Cadastro</a></li>
+                <li><a href="#"><i class="fas fa-key"></i> Recuperar Senha</a></li>
+                <li class="has-children">
+                    <a href="#"><i class="fas fa-user-cog"></i> Minha Conta</a>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-user-edit"></i> Perfil</a></li>
+                        <li><a href="#"><i class="fas fa-lock"></i> Segurança</a></li>
+                        <li><a href="#"><i class="fas fa-receipt"></i> Faturas</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Configurações</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-info-circle"></i> Este mapa do site mostra a estrutura completa de navegação do nosso website.</p>
+            <p>© 2024 Nossa Empresa. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const parentItems = document.querySelectorAll('.has-children');
+            
+            parentItems.forEach(item => {
+                const link = item.querySelector('a');
+                const sublist = item.querySelector('ul');
+
+                sublist.style.display = 'none';
+                
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (sublist.style.display === 'none') {
+                        sublist.style.display = 'block';
+                    } else {
+                        sublist.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
